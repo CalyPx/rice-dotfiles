@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Dusk",
+  "version": "1.0",
+  "description": "Dark steel-blue theme matching the Dusk desktop.",
+  "theme": {
+    "colors": {
+      "frame": [7, 20, 28],
+      "frame_inactive": [11, 26, 36],
+      "frame_incognito": [16, 20, 40],
+      "frame_incognito_inactive": [16, 20, 40],
+      "toolbar": [16, 36, 49],
+      "tab_text": [211, 223, 231],
+      "tab_background_text": [143, 166, 179],
+      "bookmark_text": [211, 223, 231],
+      "button_background": [16, 36, 49],
+      "omnibox_background": [7, 20, 28],
+      "omnibox_text": [211, 223, 231],
+      "ntp_background": [11, 26, 36],
+      "ntp_text": [211, 223, 231],
+      "ntp_link": [102, 168, 220]
+    },
+    "tints": {
+      "buttons": [0.58, 0.3, 0.8]
+    }
+  }
+}

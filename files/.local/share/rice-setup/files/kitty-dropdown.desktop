@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Dropdown Terminal
+Comment=kitty quick-access terminal
+Exec=kitten quick-access-terminal
+Icon=kitty
+Terminal=false
+Categories=System;TerminalEmulator;

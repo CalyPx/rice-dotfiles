@@ -1,0 +1,20 @@
+{
+  "bg0": "#07141c",
+  "bg": "#0b1a24",
+  "bg1": "#102431",
+  "bg2": "#163044",
+  "border": "#234a63",
+  "fg": "#d3dfe7",
+  "dim": "#8fa6b3",
+  "comment": "#5d84a0",
+  "blue": "#66a8dc",
+  "cyan": "#70c6d8",
+  "peach": "#e6caa4",
+  "green": "#88c4a6",
+  "red": "#de8490",
+  "yellow": "#e4c68f",
+  "purple": "#a0a9e6",
+  "orange": "#e0a47c",
+  "black": "#0f2230",
+  "brblack": "#3b5b73"
+}

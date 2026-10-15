@@ -1,0 +1,33 @@
+// VS Code on Linux already uses Windows-style defaults (Ctrl+P, Ctrl+Shift+P, Ctrl+`, F2, Ctrl+D ...).
+// These are only the extras on top of them.
+[
+  // Navigation history (like a browser)
+  { "key": "alt+left", "command": "workbench.action.navigateBack" },
+  { "key": "alt+right", "command": "workbench.action.navigateForward" },
+
+  // Format / imports / reload
+  { "key": "ctrl+alt+l", "command": "editor.action.formatDocument", "when": "editorTextFocus && !editorReadonly" },
+  { "key": "ctrl+alt+o", "command": "editor.action.organizeImports", "when": "editorTextFocus && !editorReadonly" },
+  { "key": "ctrl+alt+r", "command": "workbench.action.reloadWindow" },
+
+  // Quick toggles
+  { "key": "ctrl+alt+z", "command": "workbench.action.toggleZenMode" },
+  { "key": "ctrl+alt+b", "command": "workbench.action.toggleAuxiliaryBar" },
+  { "key": "ctrl+alt+c", "command": "copyFilePath", "when": "editorTextFocus" },
+
+  // Terminal
+  { "key": "ctrl+alt+t", "command": "workbench.action.terminal.new" },
+  { "key": "ctrl+alt+\\", "command": "workbench.action.terminal.split", "when": "terminalFocus" },
+
+  // Move focus between editor / terminal / sidebar
+  { "key": "ctrl+alt+e", "command": "workbench.action.focusActiveEditorGroup" },
+  { "key": "ctrl+alt+j", "command": "workbench.action.terminal.focus" },
+  { "key": "ctrl+alt+s", "command": "workbench.files.action.focusFilesExplorer" },
+
+  // Duplicate line (the JetBrains habit)
+  { "key": "ctrl+shift+d", "command": "editor.action.copyLinesDownAction", "when": "editorTextFocus && !editorReadonly" },
+
+  // Next / previous problem
+  { "key": "f8", "command": "editor.action.marker.nextInFiles" },
+  { "key": "shift+f8", "command": "editor.action.marker.prevInFiles" }
+]

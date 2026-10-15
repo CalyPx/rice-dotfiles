@@ -1,0 +1,22 @@
+{
+  "name": "dusk-theme",
+  "displayName": "Dusk",
+  "version": "0.1.0",
+  "publisher": "rohit",
+  "description": "Dark steel-blue theme sampled from a dusk wallpaper.",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Dusk",
+        "uiTheme": "vs-dark",
+        "path": "./themes/dusk-color-theme.json"
+      }
+    ]
+  }
+}

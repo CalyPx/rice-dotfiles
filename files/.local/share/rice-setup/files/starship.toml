@@ -1,0 +1,101 @@
+# Dusk prompt: rounded pills, git state, language versions, timing, time on the right.
+add_newline = true
+command_timeout = 800
+scan_timeout = 30
+
+format = """
+$os$directory$git_branch$git_status$git_state$nodejs$python$rust$golang$docker_context$fill$cmd_duration$time
+$character"""
+
+[fill]
+symbol = "─"
+style = "fg:#163044"
+
+[os]
+disabled = false
+format = "[\ue0b6](fg:#66a8dc)[ $symbol ](bg:#66a8dc fg:#07141c)[\ue0b4](fg:#66a8dc) "
+
+[os.symbols]
+Fedora = "\uf30a"
+Arch = "\uf303"
+Ubuntu = "\uf31b"
+Linux = "\uf17c"
+Macos = "\uf179"
+Windows = "\uf17a"
+
+[directory]
+truncation_length = 3
+truncation_symbol = "…/"
+truncate_to_repo = true
+home_symbol = "\uf015 "
+read_only = " \uf023"
+format = "[\ue0b6](fg:#163044)[ $path$read_only ](bg:#163044 fg:#66a8dc bold)[\ue0b4](fg:#163044) "
+
+[directory.substitutions]
+"Documents" = "\uf15c "
+"Downloads" = "\uf019 "
+"Music" = "\uf001 "
+"Pictures" = "\uf03e "
+"Desktop" = "\uf108 "
+"Projects" = "\uf121 "
+
+[git_branch]
+symbol = "\ue0a0 "
+truncation_length = 24
+truncation_symbol = "…"
+format = "[\ue0b6](fg:#a0a9e6)[ $symbol$branch ](bg:#a0a9e6 fg:#07141c bold)[\ue0b4](fg:#a0a9e6) "
+
+[git_status]
+style = "fg:#e6caa4"
+format = "([$all_status$ahead_behind]($style) )"
+conflicted = "=${count}"
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+up_to_date = ""
+untracked = "?${count}"
+stashed = "\\$${count}"
+modified = "!${count}"
+staged = "+${count}"
+renamed = "»${count}"
+deleted = "✘${count}"
+
+[git_state]
+format = "[($state $progress_current/$progress_total) ](fg:#e0a47c)"
+
+[nodejs]
+symbol = "\ue718"
+format = "[$symbol $version ](fg:#88c4a6)"
+
+[python]
+symbol = "\ue73c"
+format = "[$symbol $version(\\($virtualenv\\)) ](fg:#e4c68f)"
+
+[rust]
+symbol = "\ue7a8"
+format = "[$symbol $version ](fg:#e0a47c)"
+
+[golang]
+symbol = "\ue627"
+format = "[$symbol $version ](fg:#70c6d8)"
+
+[docker_context]
+symbol = "\uf308"
+format = "[$symbol $context ](fg:#70c6d8)"
+
+[package]
+disabled = true
+
+[cmd_duration]
+min_time = 1500
+format = " [\uf252 $duration](fg:#5d84a0)"
+
+[time]
+disabled = false
+time_format = "%H:%M"
+format = " [\uf017 $time](fg:#5d84a0)"
+
+[character]
+success_symbol = "[❯](bold fg:#88c4a6)"
+error_symbol = "[❯](bold fg:#de8490)"
+vimcmd_symbol = "[❮](bold fg:#a0a9e6)"
