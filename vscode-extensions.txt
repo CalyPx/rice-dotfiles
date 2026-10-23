@@ -1,3 +1,4 @@
+anthropic.claude-code
 bradlc.vscode-tailwindcss
 charliermarsh.ruff
 christian-kohler.path-intellisense
@@ -13,6 +14,8 @@ humao.rest-client
 jeff-hykin.better-cpp-syntax
 mhutchie.git-graph
 mikestead.dotenv
+ms-azuretools.vscode-containers
+ms-azuretools.vscode-docker
 ms-python.debugpy
 ms-python.python
 ms-python.vscode-pylance
@@ -31,4 +34,5 @@ rohit.dusk-theme
 streetsidesoftware.code-spell-checker
 tamasfe.even-better-toml
 usernamehw.errorlens
+yoavbls.pretty-ts-errors
 yzhang.markdown-all-in-one

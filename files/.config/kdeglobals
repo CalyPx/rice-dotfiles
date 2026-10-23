@@ -138,6 +138,7 @@ History Items[$e]=file:$HOME/Pictures/SS,file:$HOME/Videos/obs,file:$HOME/Docume
 Splitter State=\x00\x00\x00\xff\x00\x00\x00\x01\x00\x00\x00\x02\x00\x00\x00\x8c\x00\x00\x02\xa8\x00\xff\xff\xff\xff\x01\x00\x00\x00\x01\x00
 
 [General]
+BrowserApplication=google-chrome.desktop
 ColorScheme=Dusk
 ColorSchemeHash=e3a76e7270f9f2eed0d0284a051d6fdb958c0876
 TerminalApplication=kitty
