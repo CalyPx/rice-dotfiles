@@ -1,7 +1,7 @@
 [user]
 	name = calypx
 	email = 200976146+CalyPx@users.noreply.github.com
-	signingkey = /home/rohitpoudel/.ssh/id_ed25519.pub
+	signingkey = /home/rohit/.ssh/id_ed25519.pub
 [credential "https://github.com"]
 	helper = 
 	helper = !/usr/bin/gh auth git-credential
@@ -35,4 +35,4 @@
 [tag]
 	gpgsign = true
 [gpg "ssh"]
-	allowedSignersFile = /home/rohitpoudel/.ssh/allowed_signers
+	allowedSignersFile = /home/rohit/.ssh/allowed_signers

@@ -72,6 +72,8 @@ mkvenv() { # create + activate a venv (uses uv when present)
   source "$d/bin/activate"
 }
 alias va='source .venv/bin/activate'
+alias ml='source ~/.venvs/ml/bin/activate'     # the ML env (torch, numpy, pandas, opencv, jupyter)
+alias jl='jupyter lab'
 
 # ---------- everyday helpers ----------
 # oh-my-zsh and friends define aliases with some of these names; a function can't replace an alias without this.

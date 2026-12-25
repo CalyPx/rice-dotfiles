@@ -38,13 +38,20 @@ Item {
         slowBass += (b - slowBass) * Math.min(1, dt * 1.6);
         beat = Math.max(0, beat - dt * 3.4);
     }
-    // 60 fps with music, 20 fps when quiet
-    Timer {
-        property real last: 0
-        interval: scene.level > 0.015 || scene.bands.some(x => x > 0.02) ? 16 : 50
-        running: scene.animate && scene.visible; repeat: true
-        onRunningChanged: last = 0
-        onTriggered: { const n = Date.now(); scene.step(last ? Math.min(0.1, (n - last) / 1000) : 0.016); last = n; }
+    // in step with the screen while there is music, fully asleep when it's quiet
+    property bool hearing: false
+    property bool odd: false
+    property real owed: 0
+    onBandsChanged: hearing = bands.some(x => x > 0.02)
+    FrameAnimation {
+        running: scene.animate && scene.visible && (scene.hearing || scene.level > 0.002)
+        onRunningChanged: { scene.owed = 0; scene.odd = false; }
+        onTriggered: {                       // every second refresh: 82.5 a second on a 165 Hz screen
+            scene.owed += Math.min(0.1, frameTime);
+            scene.odd = !scene.odd;
+            if (scene.odd) return;
+            scene.step(scene.owed); scene.owed = 0;
+        }
     }
 
     Item {
@@ -82,7 +89,7 @@ Item {
             opacity: 0
             SequentialAnimation {
                 running: true
-                PauseAnimation { duration: 700 }
+                PauseAnimation { duration: 1500 }
                 ParallelAnimation {
                     NumberAnimation { target: corner; property: "opacity"; to: 1; duration: 1600; easing.type: Easing.OutCubic }
                     NumberAnimation { target: corner; property: "y"; from: 10; to: 0; duration: 1800; easing.type: Easing.OutCubic }

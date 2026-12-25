@@ -1,0 +1,23 @@
+@font-face { font-family: Tegomin; src: url(tegomin.woff2); }
+* { box-sizing: border-box; margin: 0; }
+html { height: 100%; background: #0d2236 url(scene.jpg) center / cover no-repeat fixed; color: #dcdcf2; font: 21px/1.4 Tegomin, serif; }
+main { position: absolute; left: 61.7%; top: 25%; width: min(400px, 34vw); }
+#clock { display: block; font-size: 88px; line-height: 1; margin-left: -3px; }
+#date { color: #a9b9d8; font-size: 24px; margin-top: 10px; }
+#find { margin-top: 26px; }
+#find input { width: 100%; padding: 4px 0 6px; border: 0; border-bottom: 1.5px solid #8fa6cb88; background: none; color: inherit; font: inherit; outline: 0; }
+#find input:focus { border-color: #dcdcf2; }
+#find input::placeholder { color: #a9b9d8; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 20px; }
+a, nav button { color: #c3cee6; font: inherit; text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer; }
+a:hover, a:focus-visible { color: #f0c78a; }
+nav button { color: #a9b9d8; opacity: 0; }
+nav:hover button, nav button:focus-visible { opacity: .85; }
+dialog { margin: auto; width: min(560px, 90vw); padding: 26px 28px; border: 0; border-radius: 6px; background: #101d36; color: inherit; }
+dialog::backdrop { background: #060b17aa; }
+textarea { width: 100%; margin: 12px 0 16px; padding: 10px 12px; border: 1px solid #33456b; border-radius: 4px; background: #0a1428; color: inherit; font: 15px/1.6 "JetBrainsMono Nerd Font", monospace; resize: vertical; }
+dialog div { display: flex; justify-content: flex-end; gap: 22px; }
+dialog button { color: inherit; font: inherit; background: none; border: 0; cursor: pointer; }
+dialog button:hover { color: #f0c78a; }
+@media (max-aspect-ratio: 5/4) { html { background-position: right center; } main { left: 34%; width: min(360px, 56vw); } }
+@media (max-height: 640px) { main { top: 12%; } #clock { font-size: 60px; } }

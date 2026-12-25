@@ -344,7 +344,14 @@ WallpaperItem {
     Rectangle {
         id: background
         anchors.fill: parent
-        color: !main.hasVideos ? Kirigami.Theme.backgroundColor : main.configuration.BackgroundColor
+        color: "#0d2236"
+
+        // Torii Live: the video's first frame, shown until the video itself is running
+        Image {
+            anchors.fill: parent
+            source: "overlay/first.jpg"
+            fillMode: Image.PreserveAspectCrop
+        }
 
         FadePlayer {
             id: player
@@ -394,14 +401,6 @@ WallpaperItem {
         anchors.fill: parent
         source: "overlay/Overlay.qml"
         onLoaded: item.playing = Qt.binding(() => main.playing)
-    }
-
-    PlasmaExtras.PlaceholderMessage {
-        visible: !main.hasVideos
-        anchors.centerIn: parent
-        width: parent.width - Kirigami.Units.gridUnit * 2
-        iconName: "video-symbolic"
-        text: i18nd("plasma_wallpaper_luisbocanegra.smart.video.wallpaper.reborn", "No video source \n" + main.videoUrls)
     }
 
     Component {
@@ -588,14 +587,16 @@ WallpaperItem {
         printLog("Random mode changed: " + main.randomMode);
     }
 
+    // Torii Live: let Plasma finish loading before the video starts
+    Timer {
+        id: videoStart
+        interval: 2500
+        onTriggered: player.currentSource = Qt.binding(() => main.currentSource)
+    }
     Component.onCompleted: {
         startTimer.start();
         Qt.callLater(updateVideosConfig);
-        Qt.callLater(() => {
-            player.currentSource = Qt.binding(() => {
-                return main.currentSource;
-            });
-        });
+        videoStart.start();
     }
 
     Connections {

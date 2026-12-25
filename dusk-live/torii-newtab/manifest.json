@@ -1,0 +1,1 @@
+{ "manifest_version": 3, "name": "Torii new tab", "version": "1.0", "description": "My new tab page. No permissions, no network, no tracking.", "chrome_url_overrides": { "newtab": "tab.html" } }

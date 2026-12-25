@@ -2,7 +2,7 @@
 
 ## Launch and switch
 Super+L            launcher: type an app name, a file name, or maths (2*48), Enter
-                   (Alt+Space also works)   Super+Space  switch English / Nepali typing
+                   (Super+Space and Alt+Space also work)
 Super+Shift+L      lock the screen (Ctrl+Alt+L too)
 Super+Return       terminal (kitty)
 Super+E            files        Super+C   VS Code

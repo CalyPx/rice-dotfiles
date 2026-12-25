@@ -138,7 +138,7 @@ History Items[$e]=file:$HOME/Pictures/SS,file:$HOME/Videos/obs,file:$HOME/Docume
 Splitter State=\x00\x00\x00\xff\x00\x00\x00\x01\x00\x00\x00\x02\x00\x00\x00\x8c\x00\x00\x02\xa8\x00\xff\xff\xff\xff\x01\x00\x00\x00\x01\x00
 
 [General]
-BrowserApplication=google-chrome.desktop
+BrowserApplication=brave-browser.desktop
 ColorScheme=Dusk
 ColorSchemeHash=e3a76e7270f9f2eed0d0284a051d6fdb958c0876
 TerminalApplication=kitty
@@ -150,6 +150,9 @@ font=Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 menuFont=Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 smallestReadableFont=Inter,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 toolBarFont=Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+
+[Icons]
+Theme=Torii
 
 [KDE]
 AnimationDurationFactor=0.8
@@ -170,13 +173,14 @@ Show hidden files=false
 Sort by=Name
 Sort directories first=true
 Sort hidden files last=false
-Sort reversed=false
+Sort reversed=true
 Speedbar Width=140
 View Style=DetailTree
 
 [Shortcuts]
 FullScreen=
 Prior=
+Quit=
 
 [WM]
 activeBackground=7,20,28

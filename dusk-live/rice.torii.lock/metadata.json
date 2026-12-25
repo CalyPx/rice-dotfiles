@@ -1,0 +1,1 @@
+{ "KPackageStructure": "Plasma/Wallpaper", "KPlugin": { "Id": "rice.torii.lock", "Name": "Torii Lock", "Description": "Torii scene with a small clock, for the lock and login screens", "License": "MIT", "Version": "1.0" }, "X-Plasma-API-Minimum-Version": "6.0" }

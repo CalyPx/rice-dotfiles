@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>new tab</title>
+<link rel="stylesheet" href="tab.css">
+<main>
+  <time id="clock"></time>
+  <p id="date"></p>
+  <form id="find" action="https://www.google.com/search">
+    <input name="q" autocomplete="off" spellcheck="false" aria-label="Search Google or type an address" placeholder="search">
+  </form>
+  <nav id="links"></nav>
+</main>
+<dialog id="edit">
+  <form method="dialog">
+    <label for="list">one link per line: name, then address</label>
+    <textarea id="list" rows="8" spellcheck="false"></textarea>
+    <div><button value="cancel">cancel</button><button value="save">save</button></div>
+  </form>
+</dialog>
+<script src="tab.js"></script>
+</html>

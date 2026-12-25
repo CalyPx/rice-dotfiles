@@ -12,8 +12,9 @@ Item {
         week: commits.item ? commits.item.week : ""
         bands: feed.item ? feed.item.bands : []
     }
-    Loader { id: feed; source: "CavaFeed.qml"; onLoaded: item.wanted = Qt.binding(() => overlay.playing) }
+    Loader { id: feed; active: false; source: "CavaFeed.qml"; onLoaded: item.wanted = Qt.binding(() => overlay.playing) }
     Loader { id: song; source: "Song.qml" }
     Loader { id: commits; source: "Commits.qml" }
+    Timer { interval: 4000; running: true; onTriggered: feed.active = true }     // start listening once login has settled
     Timer { interval: 1000; running: true; repeat: true; triggeredOnStart: true; onTriggered: scene.now = new Date() }
 }

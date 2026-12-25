@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# Sets up a coding session: browser on workspace 1, VS Code on 2, terminal on 3, notifications off.
+#   work              pick a project from ~/Projects
+#   work portfolio    open the project whose name contains "portfolio"
+#   work portfolio dev   the same, and start its dev server in the terminal
+#   work done         turn notifications back on
+set -u
+ROOT="${WORK_DIR:-$HOME/Projects}"; RUN="${XDG_RUNTIME_DIR:-/tmp}/work-quiet.pid"
+say() { printf '%s\n' "$*"; }
+loud() { if [ -f "$RUN" ]; then kill -- "-$(cat "$RUN")" 2>/dev/null; rm -f "$RUN"; return 0; fi; return 1; }
+case "${1:-}" in
+  -h|--help|help) sed -n '2,6s/^# \{0,1\}//p' "$0"; exit ;;
+  done|stop) loud && say "Notifications are back on." || say "No session was running."; exit ;;
+esac
+[ -d "$ROOT" ] || { say "No folder at $ROOT"; exit 1; }
+mapfile -t all < <(find "$ROOT" -mindepth 1 -maxdepth 1 -type d ! -name '.*' -printf '%f\n' | sort)
+if [ -n "${1:-}" ]; then
+  hits=(); for d in "${all[@]}"; do [ "${d,,}" = "${1,,}" ] && { hits=("$d"); break; }; [[ "${d,,}" == *"${1,,}"* ]] && hits+=("$d"); done
+else hits=("${all[@]}"); fi
+case ${#hits[@]} in
+  0) say "Nothing in $ROOT matches \"${1:-}\". You have: ${all[*]:-nothing yet}"; exit 1 ;;
+  1) name="${hits[0]}" ;;
+  *) command -v fzf >/dev/null || { say "Which one? ${hits[*]}"; exit 1; }
+     name="$(printf '%s\n' "${hits[@]}" | fzf --height 40% --prompt='work on > ')" || exit 1 ;;
+esac
+dir="$ROOT/$name"
+
+# a small KWin script that sends the windows opened in the next 25 seconds to their workspaces, then is removed
+js="$(mktemp --suffix=.js)"
+cat > "$js" <<'JS'
+const home = { chrome: 0, brave: 0, firefox: 0, code: 1, kitty: 2 };
+workspace.windowAdded.connect(function (w) {
+    if (!w.normalWindow) return;
+    const cls = String(w.resourceClass).toLowerCase();
+    for (const key in home) {
+        const desk = workspace.desktops[home[key]];
+        if (cls.indexOf(key) === -1 || !desk) continue;
+        w.desktops = [desk];
+        if (key === "code") { workspace.currentDesktop = desk; workspace.activeWindow = w; }
+        return;
+    }
+});
+JS
+kw() { busctl --user call org.kde.KWin "$@" 2>/dev/null; }
+kw /Scripting org.kde.kwin.Scripting unloadScript s work-layout >/dev/null
+id="$(kw /Scripting org.kde.kwin.Scripting loadScript ss "$js" work-layout | awk '{print $2}')"
+[[ "$id" =~ ^[0-9]+$ ]] && kw "/Scripting/Script$id" org.kde.kwin.Script run >/dev/null || say "(Couldn't arrange workspaces; the apps will open here.)"
+( sleep 25; busctl --user call org.kde.KWin /Scripting org.kde.kwin.Scripting unloadScript s work-layout >/dev/null 2>&1; rm -f "$js" ) >/dev/null 2>&1 &
+disown
+
+go() { command -v "$1" >/dev/null && setsid -f "$@" >/dev/null 2>&1 </dev/null; }
+cmd=()
+if [ "${2:-}" = dev ]; then
+  if grep -q '"dev"[[:space:]]*:' "$dir/package.json" 2>/dev/null; then
+    pm=npm; [ -f "$dir/pnpm-lock.yaml" ] && pm=pnpm; [ -f "$dir/yarn.lock" ] && pm=yarn; [ -f "$dir/bun.lock" ] && pm=bun
+    cmd=(zsh -ic "$pm run dev; exec zsh")
+  else say "No dev script in $name, opening a plain terminal."; fi
+fi
+go brave-browser --new-window || go brave-browser-stable --new-window || go brave --new-window || go google-chrome --new-window || say "(No browser found.)"
+go kitty --directory "$dir" "${cmd[@]}"
+go code "$dir"
+
+loud
+if command -v kde-inhibit >/dev/null; then
+  setsid bash -c 'echo $$ > "$1"; exec kde-inhibit --notifications sleep 4h' _ "$RUN" >/dev/null 2>&1 </dev/null &
+  disown; say "Working on $name. Notifications are off for up to 4 hours, or until: work done"
+else say "Working on $name."; fi
