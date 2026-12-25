@@ -1,0 +1,1 @@
+{ "KPackageStructure": "Plasma/LookAndFeel", "KPlugin": { "Id": "rice.torii.splash", "Name": "Torii Splash", "Description": "The Torii scene while Plasma loads", "License": "MIT", "Version": "1.0" }, "X-Plasma-APIVersion": "2" }

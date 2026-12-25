@@ -1,0 +1,5 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": { "Id": "rice.lantern.clock", "Name": "Lantern Clock", "Description": "Desktop clock for the Torii wallpaper", "Icon": "preferences-system-time", "Category": "Date and Time", "License": "MIT", "Version": "1.0" },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
